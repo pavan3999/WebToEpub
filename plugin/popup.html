@@ -151,6 +151,10 @@
                     </td>
                     <td rowspan="2">   <img id="sampleCoverImg" /></td>
                 </tr>
+                <tr id="accessTokenSection" hidden="true">
+                    <td>__MSG_label_Access_Token__</td>
+                    <td><input id="accessTokenInput" type="text" name="accessTokenInput" ></td>
+                </tr>
             </table>
 
             <div class="progressSection">
@@ -446,6 +450,10 @@
                       <td><input id="disableWebpImageFormatErrorCheckbox" type="checkbox" name="disableWebpImageFormatErrorCheckbox" value="false"></td>
                       <td>__MSG_label_Disable_Webp_Image_Format_Error__</td>
                     </tr>
+                    <tr>
+                        <td><input id="disableChapterTabLoadingWarningCheckbox" type="checkbox" name="disableChapterTabLoadingWarningCheckbox" value="false"></td>
+                        <td>__MSG_label_Disable_Chapter_Loading_Warning__</td>
+                    </tr>
                     <tr id="writeErrorHistoryToFileRow">
                         <td><input id="writeErrorHistoryToFileCheckbox" type="checkbox" name="writeErrorHistoryToFileCheckbox" value="true"></td>
                         <td>__MSG_label_Write_Error_History_To_File__</td>
@@ -495,10 +503,6 @@
                     <tr id="skipChaptersThatFailFetch">
                         <td><input id="skipChaptersThatFailFetchCheckbox" type="checkbox" name="skipChaptersThatFailFetchCheckbox" value="true"></td>
                         <td>__MSG_label_Skip_Chapters_That_Fail_Fetch__</td>
-                    </tr>
-                    <tr id="noContentToError403">
-                        <td><input id="noContentToError403Checkbox" type="checkbox" name="noContentToError403Checkbox" value="false"></td>
-                        <td>__MSG_label_No_Content_To_Error_403_Page__</td>
                     </tr>
                     <tr id="maxChaptersPerEpub">
                         <td>
@@ -700,6 +704,7 @@
         <script src="js/parsers/AsstrParser.js"></script>
         <script src="js/parsers/AthenaTlsParser.js"></script>
         <script src="js/parsers/AtlantisVienDongParser.js"></script>
+        <script src="js/parsers/AuthorTodayParser.js"></script>
         <script src="js/parsers/AzureChroniclesParser.js"></script>
         <script src="js/parsers/BabelChainParser.js"></script>
         <script src="js/parsers/BakaTsukiParser.js"></script>
@@ -802,6 +807,7 @@
         <script src="js/parsers/IdnovelmyidParser.js"></script>
         <script src="js/parsers/IndomtlParser.js"></script>
         <script src="js/parsers/IndowebnovelParser.js"></script>
+        <script src="js/parsers/InkhubnovelsParser.js"></script>
         <script src="js/parsers/InkittParser.js"></script>
         <script src="js/parsers/InoveltranslationParser.js"></script>
         <script src="js/parsers/IsekaiScanParser.js"></script>
@@ -836,6 +842,7 @@
         <script src="js/parsers/LiteroticaParser.js"></script>
         <script src="js/parsers/LnmtlParser.js"></script>
         <script src="js/parsers/LoreNovelsParser.js"></script>
+        <script src="js/parsers/LotusscribeParser.js"></script>
         <script src="js/parsers/LovelyBlossomsParser.js"></script>
         <script src="js/parsers/LumosStoriesParser.js"></script>
         <script src="js/parsers/LunarxParser.js"></script>
@@ -912,6 +919,7 @@
         <script src="js/parsers/NovelNaverParser.js"></script>
         <script src="js/parsers/NovelOnlineFreeParser.js"></script>
         <script src="js/parsers/NovelsfullParser.js"></script>
+        <script src="js/parsers/NovelshavenParser.js"></script>
         <script src="js/parsers/NovelshubParser.js"></script>
         <script src="js/parsers/NovelsOnlineParser.js"></script>
         <script src="js/parsers/NovelonomiconParser.js"></script>

@@ -291,6 +291,10 @@
 		"message": "Cover Image URL:",
 		"description": "Label for input to give cover image as URL"
 	},
+	"__MSG_label_Access_Token__": {
+		"message": "Access Token:",
+		"description": "Label for input an access token for login on some websites"
+	},
 	"__MSG_label_Create_Epub_3__": {
 		"message": "Create EPUB 3",
 		"description": "Label for checkbox to choose between EPUB 2 and 3"
@@ -487,10 +491,6 @@
 		"message": "Skip chapters that return HTTP 404 error",
 		"description": "Label in front of checkbox for skipping chapters that can't be fetched"
 	},
-	"__MSG_label_No_Content_To_Error_403_Page__": {
-		"message": "Allow retry on 'No Content Found' error.",
-		"description": "Label in front of checkbox for treating 'no content found' error as 'HTTP 403 error'"
-	},
 	"__MSG_label_Stylesheet__": {
 		"message": "Stylesheet:",
 		"description": "Label in front of edit field for setting the stylesheet (in Advanced settings)."
@@ -546,6 +546,10 @@
     "__MSG_label_Disable_Webp_Image_Format_Error__": {
       "message": "Disable WebP Image Format Compatibility Warning",
       "description": "Label for checkbox to disable warnings that WebP format images may not render in epub viewers"
+    },
+    "__MSG_label_Disable_Chapter_Loading_Warning__": {
+    	"message": "Disable Chapter Tab Loading Warning",
+    	"description": "Label for checkbox to disable warnings when loading a parser using ChapterTabLoading"
     },
 	"__MSG_label_Write_Error_History_To_File__": {
 		"message": "Write error messages to file",
@@ -791,7 +795,7 @@
 		"description": "Internal message for developer."
 	},
 	"warning403ErrorResponse": {
-		"message": "WARNING: Site '$host$' has sent an Access Denied (403) error.\nYou may need to logon to site, or browse site normally\nuntil you get a Cloudflare \"Are you a human\" page or satisfy some other CAPTCHA\nbefore WebToEpub can continue.\nThis happens if you are downloading too fast, try to increase 'Advanced Options -> Delay per chapter in ms'\n",
+		"message": "WARNING: Site '$host$' has sent an Access Denied (403) error.\nYou may need to logon to site, or browse site normally\nuntil you get a Cloudflare \"Are you a human\" page or satisfy some other CAPTCHA\nbefore WebToEpub can continue.\nThis happens if you are downloading to fast try to increase 'Advanced Options -> Delay per chapter in ms'\n",
 		"description": "Warning message for user when site sends a 403 response.",
 		"placeholders": {
 			"host": {
@@ -835,15 +839,6 @@
 		"placeholders": {
 			"filename": {
 			    "content": "$1"
-			}
-		}
-	},
-	"warningNoContentTo403ErrorResponse": {
-		"message": "Warning: No content found on target page, treated as site `$host$` sending an Access Denied (403) error.\nYou may need to logon to site, or browse site normally\nuntil you get a Cloudflare \"Are you a human\" page or satisfy some other CAPTCHA\nbefore WebToEpub can continue.\nThis happens if you are downloading too fast, try to increase 'Advanced Options -> Delay per chapter in ms'\n",
-		"description": "Warning message for user when content element for a page has no content and the `Treat 'no content found error' as 'HTTP 403 error'.` user preferences is checked.",
-		"placeholders": {
-			"host": {
-				"content": "$1"
 			}
 		}
 	}

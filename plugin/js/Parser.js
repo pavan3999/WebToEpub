@@ -73,12 +73,12 @@ class Parser {
         return this.state.webPages;
     }
     
-    //Use this option if the parser isn't sending the correct HTTP header
-    isCustomError(response) {  // eslint-disable-line no-unused-vars
+    //Use this option if the parser is sending 200 HTTP header but it should be 403 etc.
+    isCustom200Error(response) {  // eslint-disable-line no-unused-vars
         return false;
     }
 
-    setCustomErrorResponse(url, wrapOptions, checkedresponse) {
+    setCustom200ErrorResponse(url, wrapOptions, checkedresponse) {
         //example
         let ret = {};
         ret.url = url;
@@ -94,24 +94,25 @@ class Parser {
         return {};
     }
 
-    isNoContentToError403AndContentNull(response) {
-        if (this.userPreferences.noContentToError403.value) {
-            let content = this.findContent(response.responseXML);
-            return (content == null);
-        }
-        else {
-            return false;
-        }
+    //Use this option if the parser isn't sending the correct HTTP header for 403 etc.
+    isCustomHTTPError(response) {  // eslint-disable-line no-unused-vars
+        return false;
     }
 
-    setNoContentToError403Response(url, wrapOptions, checkedresponse) {
+    setCustomHTTPErrorResponse(url, wrapOptions, checkedresponse) {
+        //example
         let ret = {};
         ret.url = url;
         ret.wrapOptions = wrapOptions;
         ret.response = {};
+        //URL that's get opened on 'Open URL for Captcha' click
         ret.response.url = checkedresponse.response.url;
         ret.response.status = 403;
-        return ret;
+        //How often should it be retried and with how much delay in between
+        ret.response.retryDelay = [80,40,20,10,5];
+        ret.errorMessage = "This is a custom error message that will be displayed should all retries fail";
+        //return empty to throw error
+        return {};
     }
 
     onUserPreferencesUpdate(userPreferences) {
@@ -710,14 +711,8 @@ class Parser {
             pageParser.removeUnusedElementsToReduceMemoryConsumption(webPageDom);
             let content = pageParser.findContent(webPage.rawDom);
             if (content == null) {
-                if (this.userPreferences.noContentToError403.value) {
-                    let errorMsg = UIText.Warning.warningNoContentTo403ErrorResponse(new URL(webPage.sourceUrl).hostname);
-                    throw new Error(errorMsg);
-                }
-                else {
-                    let errorMsg = UIText.Error.errorContentNotFound(webPage.sourceUrl);
-                    throw new Error(errorMsg);
-                }
+                let errorMsg = UIText.Error.errorContentNotFound(webPage.sourceUrl);
+                throw new Error(errorMsg);
             }
             return pageParser.fetchImagesUsedInDocument(content, webPage);
         } catch (error) {
@@ -752,13 +747,7 @@ class Parser {
 
     // Hook if need to chase hyperlinks in page to get all chapter content
     async fetchChapter(url) {
-        if (this.userPreferences.noContentToError403.value) {
-            let options = { parser: this };
-            return (await HttpClient.wrapFetch(url, options)).responseXML;
-        }
-        else {
-            return (await HttpClient.wrapFetch(url)).responseXML;
-        }
+        return (await HttpClient.wrapFetch(url)).responseXML;
     }
 
     updateReadingList() {

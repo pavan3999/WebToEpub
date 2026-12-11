@@ -6,6 +6,7 @@ class AliceswParser extends Parser {
     constructor() {
         super();
         this.minimumThrottle = 5000;
+        this.tabLoader = new ChapterTabLoader();
     }
 
     async getChapterUrls(dom) {
@@ -37,7 +38,7 @@ class AliceswParser extends Parser {
             return {
                 sourceUrl: `https://www.alicesw.com/read/${chapter.chapter_no}`,
                 title: chapter.title,
-                isIncludeable: !chapter.is_unlocked
+                isIncludeable: chapter.is_free || chapter.is_unlocked 
             };
         });
 
@@ -45,9 +46,59 @@ class AliceswParser extends Parser {
     }
 
     async fetchChapter(url) {
-        let options = { parser: this };
-        return (await HttpClient.wrapFetch(url, options)).responseXML;
+        let htmlSelector = ".ChapterContent_content__tKggX";
+
+        let document = await this.tabLoader.openChapterInTab(new URL(url), {
+            timeoutMs: 30000,
+            makeTabActive: false,
+            customCaptureScript: {
+                script: this.waitForChapterHtml,
+                args: {
+                    selector: htmlSelector
+                },
+            },
+        });
+
+        let chapterHtml = document.querySelector(htmlSelector).innerHTML;
+
+        return this.buildChapter(chapterHtml, url);
     }
+
+    buildChapter(chapterHtml, url) {
+        let newDoc = Parser.makeEmptyDocForContent(url);
+
+        util.moveChildElements(util.sanitize(chapterHtml).body, newDoc.content);
+
+        return newDoc.dom;
+    }
+
+    waitForChapterHtml = ({ selector }) => {
+        return new Promise((resolve) => {
+            const observer = new MutationObserver(checkContent);
+
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ["class"],
+            });
+
+            checkContent();
+
+            function checkContent() {
+                const content = document.querySelector(selector);
+                if (!content?.textContent.trim()) {
+                    return;
+                }
+
+                const html = content.outerHTML;
+
+                observer.disconnect();
+                resolve(html);
+            }
+        });
+    };
 
     extractSubject(dom) {
         let genres = [...dom.querySelectorAll("div.page_credit__avvAu:nth-child(2) > a.page_metaLink__NZfbh > span")];
@@ -56,7 +107,7 @@ class AliceswParser extends Parser {
     }
 
     findContent(dom) {
-        return dom.querySelector(".ChapterContent_content__tKggX");
+        return Parser.findConstructedContent(dom);
     }
 
     findChapterTitle(dom) {

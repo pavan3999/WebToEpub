@@ -200,12 +200,10 @@ class TemplateParser extends Parser { // eslint-disable-line no-unused-vars
     // or site can send challenge pages for some chapters
     /*
     async fetchChapter(url) {
-        // NoContentToError403 option will not be able to handle challenge pages
         return (await HttpClient.wrapFetch(url)).responseXML;
 
         // Handling to catch sites that send challenge pages
-        // needed for the NoContentToError403 option to work
-        // Note, need to implement isCustomError() and setCustomErrorResponse()
+        // Note, need to implement isCustom200Error() and setCustom200ErrorResponse()
         let options = { parser: this };
         return (await HttpClient.wrapFetch(url, options)).responseXML;
     }
@@ -214,12 +212,30 @@ class TemplateParser extends Parser { // eslint-disable-line no-unused-vars
     // Optional, supply these if site can send challenge pages for some chapters
     /*
     // return true if response is a challenge response
-    isCustomError(response) {
+    isCustom200Error(response) {
         return (response.responseXML.title == "Just a moment...");
     }
 
     // what to do if encounter challenge
-    setCustomErrorResponse(url, wrapOptions) {
+    setCustom200ErrorResponse(url, wrapOptions) {
+        let newresp = {};
+        newresp.url = url;
+        newresp.wrapOptions = wrapOptions;
+        newresp.response = {};
+        newresp.response.url = this.RestToUrl(checkedresponse.response.url);
+        newresp.response.status = 403;
+        return newresp;
+    }
+    */
+
+    // Optional, supply these if site can send challenge pages for some chapters with a wrong HTTP status
+    /*
+    // return true if response is a 503 HTTP response instead of 403
+    isCustomHTTPError(response) {  // eslint-disable-line no-unused-vars
+        return (response.status == 503);
+    }
+
+    setCustomHTTPErrorResponse(url, wrapOptions, checkedresponse) {
         let newresp = {};
         newresp.url = url;
         newresp.wrapOptions = wrapOptions;
