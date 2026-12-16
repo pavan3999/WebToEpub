@@ -25,6 +25,21 @@ QUnit.test("linkToChapter_Locked", function (assert) {
     checkbox.remove();
 });
 
+QUnit.test("upgradeCoverImageUrl_largerJpeg", function (assert) {
+    let actual = QidianParser.upgradeCoverImageUrl("https://book-pic.webnovel.com/bookcover/34716133408281105?imageMogr2/thumbnail/600x&imageId=1767769608293");
+    assert.equal(actual, "https://book-pic.webnovel.com/bookcover/34716133408281105?imageMogr2/thumbnail/1080x/format/jpg&imageId=1767769608293");
+});
+
+QUnit.test("upgradeCoverImageUrl_keepsOtherHosts", function (assert) {
+    let url = "https://example.com/cover.jpg?imageMogr2/thumbnail/600x";
+    assert.equal(QidianParser.upgradeCoverImageUrl(url), url);
+});
+
+QUnit.test("upgradeCoverImageUrl_withoutProcessing", function (assert) {
+    let url = "https://book-pic.webnovel.com/bookcover/34716133408281105";
+    assert.equal(QidianParser.upgradeCoverImageUrl(url), url);
+});
+
 QUnit.test("extractTitle", function (assert) {
     let dom = new DOMParser().parseFromString(QidianChatperLinkSample, "text/html");
     let actual = new QidianParser().extractTitle(dom);

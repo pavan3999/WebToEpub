@@ -209,9 +209,36 @@ class QidianParser extends Parser {
 
     findCoverImageUrl(dom) {
         let imgs = [...dom.querySelectorAll("div.det-hd i.g_thumb img")];
-        return 0 === imgs.length
+        let url = 0 === imgs.length
             ? util.getFirstImgSrc(dom, "div.det-hd")
             : imgs.pop().src;
+        return QidianParser.upgradeCoverImageUrl(url);
+    }
+
+    /**
+     * Covers come from a Qiniu bucket, and the page asks for a 600px wide thumbnail,
+     * e.g. https://book-pic.webnovel.com/bookcover/1234?imageMogr2/thumbnail/600x&imageId=5678
+     * 600px is soft on modern readers, so ask for a larger JPEG instead. The other query
+     * parameters (notably imageId, which busts the CDN cache when the cover changes) are kept,
+     * and anything that isn't a Webnovel cover URL is returned untouched.
+     * @param {string} url
+     * @returns {string}
+     */
+    static upgradeCoverImageUrl(url) {
+        if (!url || !url.includes("imageMogr2")) {
+            return url;
+        }
+        let parsed;
+        try {
+            parsed = new URL(url, "https://www.webnovel.com/");
+        } catch {
+            return url;
+        }
+        if (!/(^|\.)webnovel\.com$/.test(parsed.hostname)) {
+            return url;
+        }
+        let search = parsed.search.replace(/imageMogr2[^&]*/, "imageMogr2/thumbnail/1080x/format/jpg");
+        return parsed.origin + parsed.pathname + search;
     }
 
     getInformationEpubItemChildNodes(dom) {
