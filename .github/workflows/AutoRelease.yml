@@ -120,7 +120,8 @@ jobs:
         VERSION=$(cat new_clean_version.txt)
 
         cd eslint
-        unzip -o "WebToEpub${VERSION}.zip" -d chrome_unpacked
+        # The windows-2025 runner image no longer ships unzip, so use PowerShell's Expand-Archive.
+        powershell -NoProfile -Command "Expand-Archive -LiteralPath 'WebToEpub${VERSION}.zip' -DestinationPath 'chrome_unpacked' -Force"
 
         crx3 --key=../key.pem chrome_unpacked
 
